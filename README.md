@@ -6,6 +6,21 @@
 
 Inspired by classic Jain epistemology—where *Syādvāda* (*Saptabhaṅgī*) supplies the sevenfold predication grammar operating over the orthogonal axes of *Anekāntavāda* (open-ended attributes) and *Nayavāda* (governed standpoints)—**Syad** translates these distinctions into an executable, auditable Python library.
 
+## 5-Minute Quickstart
+
+```bash
+git clone https://github.com/syad-jain/syad.git
+cd syad
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+
+# 1. Audit claim pairs from JSON using the CLI (add --json for SHA-256 provenance)
+syad audit benchmarks/real_lit_cases.json
+
+# 2. Run the LLM structured-extraction + EpistemicLedger demo (no API key needed)
+python3 examples/llm_extract_and_audit.py
+```
+
 ## Core Architecture
 
 - **Immutable Assertions (`SyadVakya`):** Frozen Pydantic models with SHA-256 content hashes separating entity identity, ICH E9(R1)-style structured estimands, typed context bounds, analytical standpoints, and immutable empirical evidence.
@@ -22,13 +37,7 @@ Inspired by classic Jain epistemology—where *Syādvāda* (*Saptabhaṅgī*) su
 | `benchmarks/bench_real_lit.py` | 8 landmark clinical trials (*NEJM*, *Lancet*, *JPAD*) | 3/8 (37.5%) | **8/8 (100%)** |
 | `benchmarks/audit_youtube_claims.py` | Real-world science-communication audit (`xmp_C_j0yzY`) | 0/5 (0.0%) | **5/5 (100%)** |
 
-## Quickstart
-
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-
 python3 tests/test_core_invariants.py
 python3 tests/test_laundering_attacks.py
 python3 benchmarks/bench_real_lit.py
