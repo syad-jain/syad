@@ -13,13 +13,14 @@ Inspired by classic Jain epistemology—where *Syādvāda* (*Saptabhaṅgī*) su
 - **Statistical Conflict Triage:** Replaces naive confidence-interval overlap with direct difference-of-estimates testing ($\Delta_{12} = \theta_1 - \theta_2$), TOST practical equivalence margins, and non-transitive assay commensurability.
 - **Anti-Laundering Principle (`EpistemicLedger`):** An append-only ledger where exploratory or *post hoc* qualifications are quarantined as `Provisional` (or `Rejected`) and can never retroactively erase a prior confirmatory `Conflict candidate`.
 
-## Verified Benchmark Results (23/23 Passing)
+## Verified Benchmark Results (28/28 Passing)
 
-| Suite | Scope | Naive CI Baseline | Syad |
+| Suite | Domain / Scope | Baseline | Syad |
 | :--- | :--- | :---: | :---: |
 | `tests/test_core_invariants.py` | Core invariants, KX-402, TOST, non-transitivity | — | **9/9 (100%)** |
 | `tests/test_laundering_attacks.py` | 4 context-laundering attacks + 2 statistical traps | 0/6 (0.0%) | **6/6 (100%)** |
 | `benchmarks/bench_real_lit.py` | 8 landmark clinical trials (*NEJM*, *Lancet*, *JPAD*) | 3/8 (37.5%) | **8/8 (100%)** |
+| `benchmarks/audit_youtube_claims.py` | Real-world science-communication audit (`xmp_C_j0yzY`) | 0/5 (0.0%) | **5/5 (100%)** |
 
 ## Quickstart
 
@@ -31,6 +32,7 @@ pip install -e .
 python3 tests/test_core_invariants.py
 python3 tests/test_laundering_attacks.py
 python3 benchmarks/bench_real_lit.py
+python3 benchmarks/audit_youtube_claims.py
 ```
 
 ## License
