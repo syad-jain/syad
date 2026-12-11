@@ -1,0 +1,440 @@
+{
+  "benchmark_name": "CQMS Real-Literature Clinical Reconciliation Suite v1.0",
+  "note": "Ratio metrics (HR, RR) are encoded on the log scale (ln(HR), SE = (ln(upper)-ln(lower))/3.92) for valid additive difference testing Δ12 = θ1 - θ2.",
+  "cases": [
+    {
+      "case_id": "R1",
+      "title": "DAPA-HF vs EMPEROR-Reduced (SGLT2i in HFrEF)",
+      "domain_protocol": {
+        "protocol_id": "CARDIO-HFREF-2026",
+        "equivalence_margin_eps": 0.25
+      },
+      "expected_verdict": "Compatible within tolerance",
+      "expected_bhanga": "B1: syad-asti",
+      "study_1": {
+        "dravya_id": "SGLT2_inhibitor_class",
+        "estimand": {
+          "treatment": "SGLT2i vs Placebo",
+          "target_population": "Adults with HFrEF (LVEF <= 40%)",
+          "endpoint": "CV death or worsening HF hospitalization",
+          "summary_measure": "log_hazard_ratio"
+        },
+        "threshold_rule": "HR < 1.0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "DAPA-HF Global Multi-center (n=4744)",
+          "kala_timepoint": "Median 18.2 months",
+          "bhava_regime": "HFrEF, LVEF <= 40%, NYHA II-IV",
+          "mana_assay_model": "Cox_PH_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-registered ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa1911303 (McMurray et al., NEJM 2019; HR 0.74, 95% CI 0.65-0.85)",
+          "estimate_theta": -0.3011,
+          "std_error": 0.0684,
+          "sample_size": 4744,
+          "units": "log_HR",
+          "assay_id": "Cox_PH_ITT"
+        }
+      },
+      "study_2": {
+        "dravya_id": "SGLT2_inhibitor_class",
+        "estimand": {
+          "treatment": "SGLT2i vs Placebo",
+          "target_population": "Adults with HFrEF (LVEF <= 40%)",
+          "endpoint": "CV death or worsening HF hospitalization",
+          "summary_measure": "log_hazard_ratio"
+        },
+        "threshold_rule": "HR < 1.0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "EMPEROR-Reduced Global Multi-center (n=3730)",
+          "kala_timepoint": "Median 18.2 months",
+          "bhava_regime": "HFrEF, LVEF <= 40%, NYHA II-IV",
+          "mana_assay_model": "Cox_PH_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-registered ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa2022190 (Packer et al., NEJM 2020; HR 0.75, 95% CI 0.65-0.86)",
+          "estimate_theta": -0.2877,
+          "std_error": 0.0714,
+          "sample_size": 3730,
+          "units": "log_HR",
+          "assay_id": "Cox_PH_ITT"
+        }
+      }
+    },
+    {
+      "case_id": "R2",
+      "title": "EMPEROR-Preserved vs DELIVER (SGLT2i in HFpEF)",
+      "domain_protocol": {
+        "protocol_id": "CARDIO-HFPEF-2026",
+        "equivalence_margin_eps": 0.25
+      },
+      "expected_verdict": "Compatible within tolerance",
+      "expected_bhanga": "B1: syad-asti",
+      "study_1": {
+        "dravya_id": "SGLT2_inhibitor_class",
+        "estimand": {
+          "treatment": "SGLT2i vs Placebo",
+          "target_population": "Adults with HFpEF (LVEF > 40%)",
+          "endpoint": "CV death or worsening HF",
+          "summary_measure": "log_hazard_ratio"
+        },
+        "threshold_rule": "HR < 1.0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "EMPEROR-Preserved (n=5988)",
+          "kala_timepoint": "Median ~26 months",
+          "bhava_regime": "HFpEF, LVEF > 40%, NYHA II-IV",
+          "mana_assay_model": "Cox_PH_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-registered ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa2107038 (Anker et al., NEJM 2021; HR 0.79, 95% CI 0.69-0.90)",
+          "estimate_theta": -0.2357,
+          "std_error": 0.0678,
+          "sample_size": 5988,
+          "units": "log_HR",
+          "assay_id": "Cox_PH_ITT"
+        }
+      },
+      "study_2": {
+        "dravya_id": "SGLT2_inhibitor_class",
+        "estimand": {
+          "treatment": "SGLT2i vs Placebo",
+          "target_population": "Adults with HFpEF (LVEF > 40%)",
+          "endpoint": "CV death or worsening HF",
+          "summary_measure": "log_hazard_ratio"
+        },
+        "threshold_rule": "HR < 1.0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "DELIVER (n=6263)",
+          "kala_timepoint": "Median ~26 months",
+          "bhava_regime": "HFpEF, LVEF > 40%, NYHA II-IV",
+          "mana_assay_model": "Cox_PH_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-registered ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa2206286 (Solomon et al., NEJM 2022; HR 0.82, 95% CI 0.73-0.92)",
+          "estimate_theta": -0.1985,
+          "std_error": 0.0590,
+          "sample_size": 6263,
+          "units": "log_HR",
+          "assay_id": "Cox_PH_ITT"
+        }
+      }
+    },
+    {
+      "case_id": "R3",
+      "title": "RECOVERY Dexamethasone: Mechanical Ventilation vs No Oxygen",
+      "domain_protocol": {
+        "protocol_id": "COVID-DEX-2026",
+        "equivalence_margin_eps": 0.25
+      },
+      "expected_verdict": "No direct conflict",
+      "expected_bhanga": "B3: syad-asti-nasti",
+      "study_1": {
+        "dravya_id": "Dexamethasone_6mg",
+        "estimand": {
+          "treatment": "Dexamethasone 6mg vs Usual Care",
+          "target_population": "Hospitalized COVID-19 on invasive mechanical ventilation",
+          "endpoint": "28-day all-cause mortality",
+          "summary_measure": "log_rate_ratio"
+        },
+        "threshold_rule": "RR < 1.0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "UK NHS Hospitals (RECOVERY)",
+          "kala_timepoint": "Day 28",
+          "bhava_regime": "Invasive mechanical ventilation at randomization",
+          "mana_assay_model": "Age_adjusted_Cox_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-specified stratum", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa2021436 (RECOVERY, NEJM 2021; RR 0.64, 95% CI 0.51-0.81)",
+          "estimate_theta": -0.4463,
+          "std_error": 0.1180,
+          "sample_size": 1007,
+          "units": "log_RR",
+          "assay_id": "Age_adjusted_Cox_ITT"
+        }
+      },
+      "study_2": {
+        "dravya_id": "Dexamethasone_6mg",
+        "estimand": {
+          "treatment": "Dexamethasone 6mg vs Usual Care",
+          "target_population": "Hospitalized COVID-19 with no respiratory support",
+          "endpoint": "28-day all-cause mortality",
+          "summary_measure": "log_rate_ratio"
+        },
+        "threshold_rule": "RR < 1.0",
+        "polarity": "-",
+        "context": {
+          "kshetra_location": "UK NHS Hospitals (RECOVERY)",
+          "kala_timepoint": "Day 28",
+          "bhava_regime": "No respiratory support at randomization",
+          "mana_assay_model": "Age_adjusted_Cox_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-specified stratum", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa2021436 (RECOVERY, NEJM 2021; RR 1.19, 95% CI 0.91-1.55)",
+          "estimate_theta": 0.1740,
+          "std_error": 0.1358,
+          "sample_size": 1535,
+          "units": "log_RR",
+          "assay_id": "Age_adjusted_Cox_ITT"
+        }
+      }
+    },
+    {
+      "case_id": "R4",
+      "title": "SPRINT (Non-Diabetic) vs ACCORD-BP (Type 2 Diabetic)",
+      "domain_protocol": {
+        "protocol_id": "HTN-TARGET-2026",
+        "equivalence_margin_eps": 0.25
+      },
+      "expected_verdict": "No direct conflict",
+      "expected_bhanga": "B3: syad-asti-nasti",
+      "study_1": {
+        "dravya_id": "Intensive_SBP_Target_120mmHg",
+        "estimand": {
+          "treatment": "SBP < 120 vs < 140 mmHg",
+          "target_population": "High-risk adults WITHOUT diabetes",
+          "endpoint": "Major CV events composite",
+          "summary_measure": "log_hazard_ratio"
+        },
+        "threshold_rule": "HR < 1.0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "SPRINT 102 US Sites (n=9361)",
+          "kala_timepoint": "Median 3.26 years",
+          "bhava_regime": "Non-diabetic hypertension",
+          "mana_assay_model": "Cox_PH_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-registered ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa1511939 (SPRINT, NEJM 2015; HR 0.75, 95% CI 0.64-0.89)",
+          "estimate_theta": -0.2877,
+          "std_error": 0.0842,
+          "sample_size": 9361,
+          "units": "log_HR",
+          "assay_id": "Cox_PH_ITT"
+        }
+      },
+      "study_2": {
+        "dravya_id": "Intensive_SBP_Target_120mmHg",
+        "estimand": {
+          "treatment": "SBP < 120 vs < 140 mmHg",
+          "target_population": "High-risk adults WITH Type 2 diabetes",
+          "endpoint": "Major CV events composite",
+          "summary_measure": "log_hazard_ratio"
+        },
+        "threshold_rule": "HR < 1.0",
+        "polarity": "-",
+        "context": {
+          "kshetra_location": "ACCORD-BP 77 Sites (n=4733)",
+          "kala_timepoint": "Mean 4.7 years",
+          "bhava_regime": "Type 2 diabetic hypertension (factorial glucose design)",
+          "mana_assay_model": "Cox_PH_ITT"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-registered ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa1001286 (ACCORD, NEJM 2010; HR 0.88, 95% CI 0.73-1.06)",
+          "estimate_theta": -0.1278,
+          "std_error": 0.0952,
+          "sample_size": 4733,
+          "units": "log_HR",
+          "assay_id": "Cox_PH_ITT"
+        }
+      }
+    },
+    {
+      "case_id": "R5",
+      "title": "EMERGE vs ENGAGE (Aducanumab Identical Phase 3 Trials)",
+      "domain_protocol": {
+        "protocol_id": "NEURO-AD-2026",
+        "equivalence_margin_eps": 0.30
+      },
+      "expected_verdict": "Undetermined",
+      "expected_bhanga": null,
+      "study_1": {
+        "dravya_id": "Aducanumab_HighDose",
+        "estimand": {
+          "treatment": "High-dose Aducanumab vs Placebo",
+          "target_population": "Early Alzheimer's Disease (MCI / mild AD, amyloid+)",
+          "endpoint": "CDR-SB change from baseline",
+          "summary_measure": "mean_difference_points"
+        },
+        "threshold_rule": "CDR-SB diff < 0",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "EMERGE Global Sites (n=1638)",
+          "kala_timepoint": "Week 78",
+          "bhava_regime": "Phase 3 randomized double-blind placebo-controlled",
+          "mana_assay_model": "MMRM_CDR_SB"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-specified ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "PMID:35542991 (Budd Haeberlein et al., JPAD 2022; EMERGE -0.39, 95% CI -0.69 to -0.09)",
+          "estimate_theta": -0.39,
+          "std_error": 0.1531,
+          "sample_size": 1638,
+          "units": "CDR_SB_points",
+          "assay_id": "CDR-SB"
+        }
+      },
+      "study_2": {
+        "dravya_id": "Aducanumab_HighDose",
+        "estimand": {
+          "treatment": "High-dose Aducanumab vs Placebo",
+          "target_population": "Early Alzheimer's Disease (MCI / mild AD, amyloid+)",
+          "endpoint": "CDR-SB change from baseline",
+          "summary_measure": "mean_difference_points"
+        },
+        "threshold_rule": "CDR-SB diff < 0",
+        "polarity": "-",
+        "context": {
+          "kshetra_location": "ENGAGE Global Sites (n=1647)",
+          "kala_timepoint": "Week 78",
+          "bhava_regime": "Phase 3 randomized double-blind placebo-controlled",
+          "mana_assay_model": "MMRM_CDR_SB"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Pre-specified ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "PMID:35542991 (Budd Haeberlein et al., JPAD 2022; ENGAGE +0.03, 95% CI -0.26 to +0.33)",
+          "estimate_theta": 0.03,
+          "std_error": 0.1505,
+          "sample_size": 1647,
+          "units": "CDR_SB_points",
+          "assay_id": "CDR-SB"
+        }
+      }
+    },
+    {
+      "case_id": "R7",
+      "title": "SYMPLICITY HTN-2 vs HTN-3 (Renal Denervation in Resistant HTN)",
+      "domain_protocol": {
+        "protocol_id": "CARDIO-RDN-2026",
+        "equivalence_margin_eps": 5.0
+      },
+      "expected_verdict": "Conflict candidate",
+      "expected_bhanga": null,
+      "study_1": {
+        "dravya_id": "Symplicity_Renal_Denervation",
+        "estimand": {
+          "treatment": "Catheter Renal Denervation vs Control",
+          "target_population": "Treatment-resistant hypertension (SBP >= 160 mmHg)",
+          "endpoint": "Office SBP change from baseline",
+          "summary_measure": "mean_difference_mmHg"
+        },
+        "threshold_rule": "SBP diff <= -5 mmHg",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "SYMPLICITY HTN-2 24 Centers (n=106)",
+          "kala_timepoint": "Month 6",
+          "bhava_regime": "Resistant HTN randomized trial",
+          "mana_assay_model": "Office_SBP_mmHg"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Primary ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1016/S0140-6736(10)62039-9 (Esler et al., Lancet 2010; -33 mmHg vs control)",
+          "estimate_theta": -33.0,
+          "std_error": 3.06,
+          "sample_size": 106,
+          "units": "mmHg",
+          "assay_id": "Office_SBP"
+        }
+      },
+      "study_2": {
+        "dravya_id": "Symplicity_Renal_Denervation",
+        "estimand": {
+          "treatment": "Catheter Renal Denervation vs Control",
+          "target_population": "Treatment-resistant hypertension (SBP >= 160 mmHg)",
+          "endpoint": "Office SBP change from baseline",
+          "summary_measure": "mean_difference_mmHg"
+        },
+        "threshold_rule": "SBP diff <= -5 mmHg",
+        "polarity": "-",
+        "context": {
+          "kshetra_location": "SYMPLICITY HTN-3 88 US Centers (n=535)",
+          "kala_timepoint": "Month 6",
+          "bhava_regime": "Resistant HTN randomized trial",
+          "mana_assay_model": "Office_SBP_mmHg"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Primary ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "DOI:10.1056/NEJMoa1402670 (Bhatt et al., NEJM 2014; -2.39 mmHg, 95% CI -6.89 to +2.12)",
+          "estimate_theta": -2.39,
+          "std_error": 2.30,
+          "sample_size": 535,
+          "units": "mmHg",
+          "assay_id": "Office_SBP"
+        }
+      }
+    },
+    {
+      "case_id": "R8",
+      "title": "Scale Incommensurability: EMERGE (CDR-SB) vs Uncalibrated MMSE",
+      "domain_protocol": {
+        "protocol_id": "NEURO-AD-2026",
+        "equivalence_margin_eps": 0.30
+      },
+      "expected_verdict": "Not comparable",
+      "expected_bhanga": null,
+      "study_1": {
+        "dravya_id": "Aducanumab_HighDose",
+        "estimand": {
+          "treatment": "High-dose Aducanumab vs Placebo",
+          "target_population": "Early Alzheimer's Disease (MCI / mild AD, amyloid+)",
+          "endpoint": "Cognitive decline change from baseline",
+          "summary_measure": "mean_difference_points"
+        },
+        "threshold_rule": "Improvement vs placebo",
+        "polarity": "+",
+        "context": {
+          "kshetra_location": "EMERGE Global Sites",
+          "kala_timepoint": "Week 78",
+          "bhava_regime": "Phase 3 randomized double-blind",
+          "mana_assay_model": "MMRM_CDR_SB"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Primary ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "PMID:35542991 (EMERGE CDR-SB)",
+          "estimate_theta": -0.39,
+          "std_error": 0.1531,
+          "sample_size": 1638,
+          "units": "CDR_SB_points",
+          "assay_id": "CDR-SB"
+        }
+      },
+      "study_2": {
+        "dravya_id": "Aducanumab_HighDose",
+        "estimand": {
+          "treatment": "High-dose Aducanumab vs Placebo",
+          "target_population": "Early Alzheimer's Disease (MCI / mild AD, amyloid+)",
+          "endpoint": "Cognitive decline change from baseline",
+          "summary_measure": "mean_difference_points"
+        },
+        "threshold_rule": "Improvement vs placebo",
+        "polarity": "-",
+        "context": {
+          "kshetra_location": "ENGAGE Secondary Scale",
+          "kala_timepoint": "Week 78",
+          "bhava_regime": "Phase 3 randomized double-blind",
+          "mana_assay_model": "MMRM_MMSE"
+        },
+        "standpoint": { "name": "intention_to_treat", "analytical_basis": "Primary ITT", "pre_registered": true },
+        "evidence": {
+          "source_id": "PMID:35542991 (ENGAGE MMSE scale)",
+          "estimate_theta": -0.10,
+          "std_error": 0.25,
+          "sample_size": 1647,
+          "units": "MMSE_points",
+          "assay_id": "MMSE"
+        }
+      }
+    }
+  ]
+}
