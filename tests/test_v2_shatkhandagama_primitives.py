@@ -109,7 +109,10 @@ def test_extraction_pipeline_and_alpabahutva_lattice():
 
     # Alpabahutva ranks strictly within comparable strata
     lattice = AlpabahutvaLattice()
-    g = ScopeGranularity(InstanceScope.NANA_POPULATION, StratificationScope.OGHA_AGGREGATE)
+    g = ScopeGranularity(
+        instance_scope=InstanceScope.NANA_POPULATION,
+        stratification_scope=StratificationScope.OGHA_AGGREGATE,
+    )
     lattice.add_node(LatticeNode("trial_small", NiksepaLevel.BHAVA, g, "CV_death", -0.25, 0.12))
     lattice.add_node(LatticeNode("trial_large", NiksepaLevel.BHAVA, g, "CV_death", -0.26, 0.04))
     ranked = list(lattice.ranked_strata().values())[0]
