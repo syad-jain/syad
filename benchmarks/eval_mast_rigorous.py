@@ -75,6 +75,7 @@ def main() -> None:
     records: List[Tuple[bool, bool]] = []
     lat_parse_ms: List[float] = []
     lat_ledger_ms: List[float] = []
+    lat_turn_us: List[float] = []
     turns_total = 0
     chain_ok = 0
     traces_evaluated = 0
@@ -98,7 +99,9 @@ def main() -> None:
         ledger = MASCoordinationLedger(build_default_contract(f"{mas}_{row['trace_id']}"))
         blocked_any = False
         for turn in turns:
+            tt0 = time.perf_counter()
             dec = ledger.submit_turn(turn)
+            lat_turn_us.append((time.perf_counter() - tt0) * 1_000_000.0)
             if not dec.allowed:
                 blocked_any = True
         if turns and not ledger.is_completed and ledger._has_unresolved_error:
@@ -121,7 +124,8 @@ def main() -> None:
         print(f"- {metric}: median={med:.2f}%, 95% CI=[{lo:.2f}%, {hi:.2f}%]")
     print("\n### Separated Latency Profiling (ms per trace)")
     print(f"- Trajectory parsing: p50={pct(lat_parse_ms, 50):.3f} ms, p95={pct(lat_parse_ms, 95):.3f} ms, p99={pct(lat_parse_ms, 99):.3f} ms")
-    print(f"- In-process `MASCoordinationLedger` enforcement: p50={pct(lat_ledger_ms, 50):.4f} ms, p95={pct(lat_ledger_ms, 95):.4f} ms, p99={pct(lat_ledger_ms, 99):.4f} ms")
+    print(f"- In-process `MASCoordinationLedger` (per trace): p50={pct(lat_ledger_ms, 50):.4f} ms, p95={pct(lat_ledger_ms, 95):.4f} ms, p99={pct(lat_ledger_ms, 99):.4f} ms")
+    print(f"- In-process `MASCoordinationLedger` (per turn, n={len(lat_turn_us)}): p50={pct(lat_turn_us, 50):.2f} us, p95={pct(lat_turn_us, 95):.2f} us, p99={pct(lat_turn_us, 99):.2f} us")
 
 
 if __name__ == "__main__":
